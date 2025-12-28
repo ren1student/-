@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品展示 - 任恒璞的设计空间</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <style>
+        .gallery-section {
+            padding: 60px 0;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .gallery-info {
+            transform: translateY(0);
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .gallery-info {
+            transform: translateY(0);
+        }
+        
+        /* 视频样式 */
+        .video-wrapper {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #000;
+        }
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16/9;
+            object-fit: contain;
+            background-color: #000;
+        }
+        .video-controls {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .video-wrapper:hover .video-controls {
+            opacity: 1;
+        }
+        .card {
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* 模态框视频样式 */
+        .modal-body .ratio-16x9 {
+            background-color: #000;
+        }
+        .modal-body video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">任恒璞的设计空间</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="gallery.html">作品展示</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">联系我</a>
+                    </li>
+                    <li class="nav-item">
+                        <button id="changeThemeBtn" class="btn btn-outline-light ms-2">切换主题</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="gallery-section pt-5">
+        <div class="container">
+            <h2 class="text-center mb-5">视频作品</h2>
+            <div class="row g-4">
+                <div class="col-12 col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="video-wrapper position-relative">
+                            <video class="w-100">
+                                <source src="Generated File May 05, 2025 - 6_46PM.mp4" type="video/mp4">
+                                您的浏览器不支持视频标签
+                            </video>
+                            <div class="video-controls position-absolute bottom-0 start-0 w-100 p-3 bg-dark bg-opacity-75">
+                                <button class="btn btn-primary btn-sm me-2 play-btn">播放</button>
+                                <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#videoModal1">查看详情</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5">动画短片：星游记</h3>
+                            <p class="text-muted mb-0">中国奇幻冒险动画，一段寻找彩虹海的热血之旅</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="video-wrapper position-relative">
+                            <video class="w-100">
+                                <source src="【漫画图集】穿越西元三千后.mp4" type="video/mp4">
+                                您的浏览器不支持视频标签
+                            </video>
+                            <div class="video-controls position-absolute bottom-0 start-0 w-100 p-3 bg-dark bg-opacity-75">
+                                <button class="btn btn-primary btn-sm me-2 play-btn">播放</button>
+                                <button class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#videoModal2">查看详情</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5">穿越西元三千后</h3>
+                            <p class="text-muted mb-0">漫画作品动态展示集锦</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="text-center mb-5 mt-5">静态作品</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="下载.jpg" alt="动漫人物设计">
+                    <div class="gallery-info">
+                        <h3>动漫人物设计</h3>
+                        <p>原创角色设计作品</p>
+                        <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#imageModal1">查看详情</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="20160721160542_KeHZT.jpg" alt="科幻场景">
+                    <div class="gallery-info">
+                        <h3>科幻场景</h3>
+                        <p>未来世界概念设计</p>
+                        <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#imageModal2">查看详情</button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="20200623113117_ktdxi.jpg" alt="动漫风景">
+                    <div class="gallery-info">
+                        <h3>动漫风景</h3>
+                        <p>幻想世界场景设计</p>
+                        <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#imageModal3">查看详情</button>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="任务-13191107.jpg" alt="角色设计">
+                    <div class="gallery-info">
+                        <h3>角色设计</h3>
+                        <p>游戏角色概念设计</p>
+                        <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#imageModal5">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图片模态框 -->
+    <div class="modal fade" id="imageModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">动漫人物设计</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="下载.jpg" alt="动漫人物设计" class="img-fluid gallery-modal-img">
+                    <p class="mt-3">这是一系列原创动漫角色设计作品，展现了不同性格特征和风格的人物形象。每个角色都经过精心设计，包括服装、表情和姿态等细节。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="imageModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">科幻场景</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="20160721160542_KeHZT.jpg" alt="科幻场景" class="img-fluid gallery-modal-img">
+                    <p class="mt-3">这是一组科幻世界的概念设计，展现了未来科技与自然环境的融合。画面中的光影效果和色彩运用营造出梦幻而神秘氛围。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="imageModal3" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">动漫风景</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="20200623113117_ktdxi.jpg" alt="动漫风景" class="img-fluid gallery-modal-img">
+                    <p class="mt-3">这是一幅幻想世界的风景设计，融合了东方美学与奇幻元素。画面中的建筑和自然景观展现了丰富的想象力和细腻的绘画技巧。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="modal fade" id="imageModal5" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">角色设计</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="任务-13191107.jpg" alt="角色设计" class="img-fluid gallery-modal-img">
+                    <p class="mt-3">这是一组游戏角色的概念设计，代表了角色的服装、装备和姿态特点。设计中融合了东方元素与现代风格，为角色赋予了独特的视觉形象。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频模态框 -->
+    <div class="modal fade" id="videoModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">动画短片：星游记</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="ratio ratio-16x9">
+                        <video controls>
+                            <source src="Generated File May 05, 2025 - 6_46PM.mp4" type="video/mp4">
+                            您的浏览器不支持视频标签
+                        </video>
+                    </div>
+                    <div class="mt-4">
+                        <h4>作品介绍</h4>
+                        <p>《星游记》是一部中国奇幻冒险动画片，由北京卡酷传媒有限公司等出品，曾伟京、刘北、孙甜执导，于2011年10月30日播出。这部作品以其独特的世界观和热血的冒险故事，吸引了众多观众的喜爱。</p>
+                        
+                        <h5 class="mt-3">剧情简介</h5>
+                        <p>很久以前，麦林宣称黑洞深处有满是宝石、黄金如河的彩虹海，吸引众多冒险者前往，却无人生还，麦林被称为"红魔鬼"，彩虹海也被视为谎言。若干年后，麦林的儿子麦当在地球成长，为完成与父亲的约定，决心寻找彩虹海。他突破"银河眼"禁区，结识了变成兔子的亚亚罗星球国王咕咚・萌西和太阳系最后一个星学家笛亚。为获取前往彩虹海的航线线索"魔鬼脚印"，他们历经波折，击败火星海盗，从笛亚处得到黄金魔方，又前往天王星营救笛亚，之后还结识了米龙，一同踏上充满险阻的冒险之旅。</p>
+                        
+                        <h5 class="mt-3">主要角色</h5>
+                        <ul>
+                            <li><strong>麦当</strong>：麦林之子，拥有彩虹石的"自由者"，性格自信乐观、热血固执，体力超群，是厨师，其能力"大饭店"是对厨师技能的强化，为寻找彩虹海勇往直前。</li>
+                            <li><strong>咕咚・萌西</strong>：亚亚罗星球国王，因臣民受炼丹师阴谋威胁被变成兔子，后与麦当一起冒险，希望复原星球。</li>
+                            <li><strong>笛亚</strong>：星学家，星学会成员，拥有"空间契约"能力，其所属星学会为保护航行坐标被摧毁，她为继承父母使命，与麦当等人同行。</li>
+                            <li><strong>米龙</strong>：继承了米龙（一代）名字的少年，曾被控制下跪，后被麦当等人营救，决心成为真正的英雄。</li>
+                        </ul>
+                        
+                        <h5 class="mt-3">动画特色</h5>
+                        <ul>
+                            <li><strong>世界观独特</strong>：设定在遥远未来，以整个宇宙为背景，包含联盟区域、独立区域、未知区域等，有联盟航线、魔鬼脚印等特殊设定，还有以彩虹石为核心的超能量装置，兼具科学与幻想元素。</li>
+                            <li><strong>主题鲜明</strong>：以"梦想"为核心，通过麦当等人的冒险，展现了坚持梦想、勇往直前、守护正义的精神，同时融入了友情、亲情等情感元素，充满热血与激情。</li>
+                        </ul>
+                        
+                        <h5 class="mt-3">技术细节</h5>
+                        <ul>
+                            <li>使用软件：Adobe After Effects, Blender</li>
+                            <li>制作时长：3个月</li>
+                            <li>分辨率：1920x1080</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="videoModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">穿越西元三千后</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="ratio ratio-16x9">
+                        <video controls>
+                            <source src="【漫画图集】穿越西元三千后.mp4" type="video/mp4">
+                            您的浏览器不支持视频标签
+                        </video>
+                    </div>
+                    <div class="mt-4">
+                        <h4>作品介绍</h4>
+                        <p>《穿越西元三千后》是一部科幻题材的漫画作品，讲述了主角穿越到未来世界的奇幻冒险。这个视频集锦展示了漫画中的关键场景和角色设计。</p>
+                        
+                        <h5 class="mt-3">创作背景</h5>
+                        <p>这部漫画融合了东方哲学与未来科技元素，探讨了人类文明发展的可能性和人与技术的关系。作品中的视觉风格结合了传统水墨画技法与现代数字绘画。</p>
+                        
+                        <h5 class="mt-3">角色设计</h5>
+                        <p>主角设计灵感来源于中国古代侠客形象，但融入了未来科技元素。配角则代表了不同文化背景下对未来的想象，形成了丰富多样的角色群像。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
